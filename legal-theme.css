@@ -1,0 +1,15 @@
+:root{--bg:#07192c;--surface:#102b43;--text:#edf7ff;--muted:#b5cbdc;--primary:#75d9fa;--border:#294b65}body{background:#07192c;color:#edf7ff;font-family:system-ui,sans-serif;line-height:1.65}body a{color:#75d9fa}body .hero{background:linear-gradient(90deg,#06172a,#102b43aa),url('assets/hero.webp') center/cover;color:#fff}body .card{background:#102b43;border-color:#294b65}body .langbar span.active{color:#062139}body .footer{color:#b5cbdc}body.support-page{max-width:900px;margin:0 auto;padding-left:20px;padding-right:20px;padding-bottom:48px}body.support-page h1{font-size:clamp(26px,4vw,40px);margin:30px 0}body.support-page section{background:#102b43;border:1px solid #294b65;border-radius:14px;padding:20px;margin:14px 0}body.support-page h2{color:#75d9fa;font-size:20px}
+
+/* EULA: same visual identity as the privacy and support pages. */
+body.eula-page{color-scheme:dark;--blue:#75d9fa;--dark:#75d9fa;--line:#294b65;--muted:#b5cbdc}
+.eula-page .wrap{max-width:900px;padding:24px 16px 48px}
+.eula-page .brand{color:#edf7ff}
+.eula-page .languages a{background:var(--surface);color:var(--primary);font-weight:700;padding:8px 12px}
+.eula-page .languages a.active{background:var(--primary);color:#062139;border-color:var(--primary)}
+.eula-page .paper{background:var(--surface);border:1px solid var(--border);border-top:0;box-shadow:none;overflow-wrap:anywhere}
+.eula-page .paper section{border-color:var(--border)}
+.eula-page .paper h2{color:var(--primary)}
+.eula-page .apple-link{background:var(--primary);color:#062139}
+.eula-page .apple-link:hover,.eula-page .apple-link:focus-visible{background:#b5eaff;color:#062139}
+.eula-page a:focus-visible{outline:2px solid #75d9fa;outline-offset:3px}
+@media(max-width:560px){.eula-page .wrap{padding:16px 12px 40px}}

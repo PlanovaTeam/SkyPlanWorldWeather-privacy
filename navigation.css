@@ -14,3 +14,32 @@ body.sp-no-scroll{overflow:hidden}
 /* Existing EULA top bar duplicated by the shared header */
 body.sp-has-navigation .top{display:none}
 html{scroll-padding-top:90px}.sp-top{position:fixed;bottom: max(20px,env(safe-area-inset-bottom));right:20px;z-index:1000;border:1px solid #75d9fa;background:#102b43;color:#fff;border-radius:10px;padding:12px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 16px #0004}.sp-top[hidden]{display:none}.sp-top:focus-visible{outline:3px solid #f3b53b;outline-offset:3px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* SkyPlan navigation visual refinement — existing geometry and states retained */
+#sp-navigation .sp-header { background: #fff; box-shadow: 0 3px 14px rgba(0,59,93,.09); border-bottom-color: #c9dce7; transition: border-color .2s ease, box-shadow .2s ease; }
+.sp-chapters.sp-chapters { background: #061b2c; border-bottom: 1px solid #294b65; transition: border-color .2s ease; }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  #sp-navigation .sp-header { background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .sp-chapters.sp-chapters { background: rgba(6,27,44,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+/* The existing visible TOP button indicates scrolling beyond 300px. */
+body:has(.sp-top:not([hidden])) #sp-navigation .sp-header { border-bottom-color: #9dc5d9; box-shadow: 0 4px 18px rgba(0,59,93,.14); }
+body:has(.sp-top:not([hidden])) .sp-chapters { border-bottom-color: #47819a; }
+.sp-chapters a { text-underline-offset: 4px; transition: color .18s ease; }
+.sp-sidebar { padding: 24px 18px; box-sizing: border-box; }
+.sp-sidehead { padding-bottom: 16px; border-bottom: 1px solid #dce7ef; line-height: 1.3; }
+.sp-sidehead span { min-width: 0; overflow-wrap: break-word; }
+.sp-nav a { padding: 12px 13px; margin: 3px 0; border-radius: 7px; line-height: 1.4; overflow-wrap: break-word; transition: background-color .18s ease, color .18s ease; }
+.sp-nav a.sp-current { box-shadow: inset 3px 0 #058ac5; }
+.sp-nav small { margin: 18px 13px 8px; }
+.sp-menu-button, .sp-close, .sp-top { transition: background-color .18s ease, box-shadow .18s ease, border-color .18s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .sp-menu-button:hover, .sp-close:hover { background-color: #dff3fc; }
+  .sp-top:hover { background-color: #174866; box-shadow: 0 5px 18px #0005; }
+  .sp-chapters a:hover { color: #d4f5ff !important; }
+}
+.sp-menu-button:focus-visible, .sp-close:focus-visible, .sp-nav a:focus-visible, .sp-chapters a:focus-visible, .sp-language-select:focus-visible { outline: 3px solid #f3b53b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sp-sidebar, .sp-header, .sp-chapters, .sp-chapters a, .sp-nav a, .sp-menu-button, .sp-close, .sp-top { transition: none !important; }
+}
